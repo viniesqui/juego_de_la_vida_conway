@@ -1,0 +1,59 @@
+Profile Results for GameOfLife
+Grid size: 256x256, Steps: 50
+==================================================
+
+Total function calls: 10,352
+Total time: 0.645 seconds
+
+TOP FUNCTIONS BY CUMULATIVE TIME:
+--------------------------------------------------
+ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1    0.000    0.000    0.645    0.645 base.py:83(run)
+    50    0.009    0.000    0.645    0.013 base.py:8(wrapper)
+    50    0.063    0.001    0.635    0.013 base.py:67(step)
+    50    0.147    0.003    0.572    0.011 {built-in method builtins.sum}
+   450    0.011    0.000    0.425    0.001 base.py:71(<genexpr>)
+   800    0.398    0.000    0.414    0.001 numpy/_core/numeric.py:1219(roll)
+   800    0.008    0.000    0.012    0.000 numpy/_core/numeric.py:1420(normalize_axis_tuple)
+  1600    0.002    0.000    0.002    0.000 numpy/_core/numeric.py:1469(<genexpr>)
+   800    0.002    0.000    0.002    0.000 {built-in method fromkeys}
+   800    0.001    0.000    0.001    0.000 {built-in method builtins.isinstance}
+   800    0.001    0.000    0.001    0.000 {method 'items' of 'dict' objects}
+   800    0.001    0.000    0.001    0.000 {built-in method numpy.lib.array_utils.normalize_axis_index}
+   800    0.001    0.000    0.001    0.000 {built-in method numpy.asanyarray}
+   800    0.001    0.000    0.001    0.000 {built-in method _operator.index}
+   800    0.001    0.000    0.001    0.000 numpy/_core/numeric.py:1215(_roll_dispatcher)
+   800    0.000    0.000    0.000    0.000 numpy/_core/multiarray.py:115(empty_like)
+   100    0.000    0.000    0.000    0.000 {built-in method time.perf_counter}
+    50    0.000    0.000    0.000    0.000 numpy/_core/multiarray.py:391(where)
+     1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+==================================================
+TOP FUNCTIONS BY TOTAL TIME:
+--------------------------------------------------
+ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   800    0.398    0.000    0.414    0.001 numpy/_core/numeric.py:1219(roll)
+    50    0.147    0.003    0.572    0.011 {built-in method builtins.sum}
+    50    0.063    0.001    0.635    0.013 base.py:67(step)
+   450    0.011    0.000    0.425    0.001 base.py:71(<genexpr>)
+    50    0.009    0.000    0.645    0.013 base.py:8(wrapper)
+   800    0.008    0.000    0.012    0.000 numpy/_core/numeric.py:1420(normalize_axis_tuple)
+   800    0.002    0.000    0.002    0.000 {built-in method fromkeys}
+  1600    0.002    0.000    0.002    0.000 numpy/_core/numeric.py:1469(<genexpr>)
+   800    0.001    0.000    0.001    0.000 {built-in method builtins.isinstance}
+   800    0.001    0.000    0.001    0.000 {method 'items' of 'dict' objects}
+   800    0.001    0.000    0.001    0.000 {built-in method numpy.lib.array_utils.normalize_axis_index}
+   800    0.001    0.000    0.001    0.000 {built-in method numpy.asanyarray}
+   800    0.001    0.000    0.001    0.000 {built-in method _operator.index}
+   800    0.001    0.000    0.001    0.000 numpy/_core/numeric.py:1215(_roll_dispatcher)
+   800    0.000    0.000    0.000    0.000 numpy/_core/multiarray.py:115(empty_like)
+   100    0.000    0.000    0.000    0.000 {built-in method time.perf_counter}
+    50    0.000    0.000    0.000    0.000 numpy/_core/multiarray.py:391(where)
+     1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+ANALYSIS:
+- numpy.roll() is the most expensive operation (61.7% of total time)
+- builtins.sum() consumes 22.8% of total time (calculating neighbors)
+- base.py:step() method takes 9.8% of total time
+- Generator expressions for neighbor calculation take 1.7% of time
+- The sequential version is relatively efficient with minimal overhead

@@ -1,0 +1,67 @@
+Profile Results for ParallelGameOfLife
+Grid size: 256x256, Steps: 50
+Workers: 4
+==================================================
+
+Total function calls: 40,291 (38,979 primitive calls)
+Total time: 0.874 seconds
+
+TOP FUNCTIONS BY CUMULATIVE TIME:
+--------------------------------------------------
+ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1    0.000    0.000    0.874    0.874 base.py:83(run)
+    50    0.011    0.000    0.873    0.017 base.py:8(wrapper)
+    50    0.017    0.000    0.861    0.017 base.py:117(step)
+    50    0.001    0.000    0.282    0.006 concurrent/futures/_base.py:646(__exit__)
+    50    0.001    0.000    0.281    0.006 concurrent/futures/thread.py:219(shutdown)
+155/50    0.001    0.000    0.251    0.005 threading.py:995(_bootstrap)
+155/50    0.019    0.000    0.249    0.005 threading.py:1035(_bootstrap_inner)
+199/94    0.022    0.000    0.169    0.002 {method 'get' of '_queue.SimpleQueue' objects}
+155/50    0.008    0.000    0.166    0.003 threading.py:978(run)
+155/50    0.005    0.000    0.164    0.003 concurrent/futures/thread.py:69(_worker)
+   250    0.008    0.000    0.147    0.001 concurrent/futures/_base.py:612(result_iterator)
+   389    0.006    0.000    0.085    0.000 threading.py:302(wait)
+   200    0.005    0.000    0.083    0.000 concurrent/futures/_base.py:314(_result_or_cancel)
+   200    0.014    0.000    0.073    0.000 concurrent/futures/thread.py:164(submit)
+    50    0.133    0.003    0.539    0.011 {built-in method builtins.sum}
+   450    0.012    0.000    0.406    0.001 base.py:121(<genexpr>)
+   800    0.373    0.000    0.393    0.000 numpy/_core/numeric.py:1219(roll)
+155/50    0.004    0.000    0.346    0.002 threading.py:1094(join)
+2062/1575 0.032    0.000    0.339    0.000 {method 'acquire' of '_thread.lock' objects}
+200/50    0.038    0.000    0.033    0.001 base.py:127(update_slice)
+
+==================================================
+TOP FUNCTIONS BY TOTAL TIME:
+--------------------------------------------------
+ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   800    0.373    0.000    0.393    0.000 numpy/_core/numeric.py:1219(roll)
+    50    0.133    0.003    0.539    0.011 {built-in method builtins.sum}
+200/50    0.038    0.000    0.033    0.001 base.py:127(update_slice)
+2062/1575 0.032    0.000    0.339    0.000 {method 'acquire' of '_thread.lock' objects}
+   155    0.023    0.000    0.023    0.000 {built-in method _thread.start_new_thread}
+199/94    0.022    0.000    0.169    0.002 {method 'get' of '_queue.SimpleQueue' objects}
+155/50    0.019    0.000    0.249    0.005 threading.py:1035(_bootstrap_inner)
+    50    0.019    0.000    0.019    0.000 numpy/_core/numeric.py:98(zeros_like)
+    50    0.017    0.000    0.861    0.017 base.py:117(step)
+   200    0.014    0.000    0.073    0.000 concurrent/futures/thread.py:164(submit)
+   450    0.012    0.000    0.406    0.001 base.py:121(<genexpr>)
+    50    0.011    0.000    0.873    0.017 base.py:8(wrapper)
+   800    0.010    0.000    0.015    0.000 numpy/_core/numeric.py:1420(normalize_axis_tuple)
+155/50    0.008    0.000    0.166    0.003 threading.py:978(run)
+   250    0.008    0.000    0.147    0.001 concurrent/futures/_base.py:612(result_iterator)
+   389    0.006    0.000    0.085    0.000 threading.py:302(wait)
+   200    0.005    0.000    0.083    0.000 concurrent/futures/_base.py:314(_result_or_cancel)
+155/50    0.005    0.000    0.164    0.003 concurrent/futures/thread.py:69(_worker)
+   155    0.004    0.000    0.346    0.002 threading.py:1094(join)
+    50    0.004    0.000    0.032    0.001 concurrent/futures/_base.py:583(map)
+
+ANALYSIS:
+- numpy.roll() still dominates (42.7% of total time)
+- builtins.sum() consumes 15.2% of total time
+- Threading overhead is significant:
+  - thread.start_new_thread: 2.6%
+  - threading.join: 39.6% of cumulative time
+  - lock acquire operations: 38.8% of cumulative time
+- Total execution time increased by 35.5% compared to sequential (0.874s vs 0.645s)
+- Threading synchronization creates substantial overhead
+- The parallel version is SLOWER due to Python's GIL and threading overhead
